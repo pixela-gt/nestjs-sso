@@ -63,3 +63,5 @@ dist/
 
 # Package artifacts
 *.tgz
+
+test/integration/fixtures/certificates/

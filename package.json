@@ -23,7 +23,10 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
-    "test:debug": "node --inspect-brk ./node_modules/jest/bin/jest.js --runInBand"
+    "test:debug": "node --inspect-brk ./node_modules/jest/bin/jest.js --runInBand",
+    "test:certs": "mkdir -p test/integration/fixtures/certificates && openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 365 -keyout test/integration/fixtures/certificates/localhost.key -out test/integration/fixtures/certificates/localhost.crt -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'",
+    "test:certs:ensure": "(test -s test/integration/fixtures/certificates/localhost.key && test -s test/integration/fixtures/certificates/localhost.crt && openssl x509 -checkend 0 -noout -in test/integration/fixtures/certificates/localhost.crt) || pnpm test:certs",
+    "test:integration": "pnpm test:certs:ensure && pnpm build && NODE_EXTRA_CA_CERTS=./test/integration/fixtures/certificates/localhost.crt node --test test/integration/*.test.cjs"
   },
   "peerDependencies": {
     "@nestjs/common": "^12.0.0",
