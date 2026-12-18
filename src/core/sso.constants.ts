@@ -1,0 +1,11 @@
+export const SSO_MODULE_OPTIONS = Symbol('SSO_MODULE_OPTIONS');
+
+export const SSO_TRANSACTION_STORE = Symbol(
+  'SSO_TRANSACTION_STORE',
+);
+
+export const SSO_ADAPTER_FACTORIES = Symbol(
+  'SSO_ADAPTER_FACTORIES',
+);
+
+export const SSO_DEFAULT_TRANSACTION_TTL = 300;
