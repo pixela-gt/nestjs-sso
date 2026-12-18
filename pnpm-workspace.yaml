@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  '@scarf/scarf': true
+  bcrypt: true
+  sqlite3: true
